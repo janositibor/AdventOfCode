@@ -5,10 +5,13 @@ import java.util.List;
 import java.util.Optional;
 
 public class Service {
-    private long inputNumber;
     private List<Long> program = new ArrayList<>();
     private int relativeBase;
     private List<Long> outputNumbers = new ArrayList<>();
+    private List<Long> shortOutputNumbers = new ArrayList<>();
+    private long ballPosition;
+    private long paddlePosition;
+    private long score;
 
     private class Result {
         private boolean stop;
@@ -34,13 +37,17 @@ public class Service {
         }
     }
 
-    public Service(int inputNumber, String input) {
-        this.inputNumber = inputNumber;
+    public Service(String input) {
         processInput(input);
     }
 
+    public long findScore() {
+        createInstructionsForMap(2);
+        return score;
+    }
+
     public int countBlocks() {
-        createProgramForMap();
+        createInstructionsForMap(1);
         int output = 0;
         for (int i = 2; i < outputNumbers.size(); i += 3) {
             if (outputNumbers.get(i) == 2) {
@@ -57,9 +64,10 @@ public class Service {
         }
     }
 
-    public void createProgramForMap() {
+    public void createInstructionsForMap(long startingInput) {
         int index = 0;
         long value;
+        program.set(0, startingInput);
         while (index < program.size()) {
             Result result = execute(index);
             if (result.isStop()) {
@@ -68,10 +76,29 @@ public class Service {
             if (result.getOutput().isPresent()) {
                 value = result.getOutput().get();
                 outputNumbers.add(value);
+                shortOutputNumbers.add(value);
+                if (shortOutputNumbers.size() == 3) {
+                    processOutput();
+                    shortOutputNumbers.clear();
+                }
             }
             index += result.getShift();
         }
         throw new IllegalStateException("No halt order found!");
+    }
+
+    private void processOutput() {
+        if (shortOutputNumbers.get(0) == -1 && shortOutputNumbers.get(1) == 0) {
+            score = shortOutputNumbers.get(2);
+            return;
+        }
+        if (shortOutputNumbers.get(2) == 4) {
+            ballPosition = shortOutputNumbers.get(0);
+            return;
+        }
+        if (shortOutputNumbers.get(2) == 3) {
+            paddlePosition = shortOutputNumbers.get(0);
+        }
     }
 
 
@@ -120,7 +147,7 @@ public class Service {
                     extendMemory(target);
                 }
 
-                program.set(target, inputNumber);
+                program.set(target, findInput());
                 shift = 2;
                 break;
             case 4:
@@ -172,6 +199,11 @@ public class Service {
                 throw new IllegalArgumentException("Unexpected Two-Digit opcode: " + twoDigitOpcode);
         }
         return new Result(stop, output, shift);
+    }
+
+    private Long findInput() {
+        long distance = ballPosition - paddlePosition;
+        return distance == 0 ? 0 : (distance / Math.abs(distance));
     }
 
     private void extendMemory(int target) {

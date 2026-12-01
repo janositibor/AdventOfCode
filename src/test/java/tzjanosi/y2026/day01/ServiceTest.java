@@ -19,4 +19,18 @@ class ServiceTest {
         assertEquals(225441216L, service.productOfThreeMostFrequentNumbers());
     }
 
+    @Test
+    void productOfThreeLeastFrequentNumbersTest() {
+        ReadData readData = new ReadData("testInput.txt");
+        Service service = new Service(readData.getOutput());
+        assertEquals(193050L, service.productOfThreeLeastFrequentNumbers());
+    }
+
+    @Test
+    void problemDataPart2Test() {
+        ReadData readData = new ReadData("input.txt");
+        Service service = new Service(readData.getOutput());
+        assertEquals(62025920L, service.productOfThreeLeastFrequentNumbers());
+    }
+
 }

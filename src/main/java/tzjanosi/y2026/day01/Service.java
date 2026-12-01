@@ -13,6 +13,16 @@ public class Service {
         processInput(input);
     }
 
+    public long productOfThreeLeastFrequentNumbers() {
+        Map<Integer, Long> frequencies = numbers.stream()
+                .collect(Collectors.groupingBy(x -> x, Collectors.counting()));
+        return frequencies.entrySet().stream()
+                .sorted(Comparator.comparingLong(Map.Entry<Integer, Long>::getValue))
+                .limit(3)
+                .map(Map.Entry::getKey)
+                .reduce(1, (d1, d2) -> d1 * d2);
+    }
+
     public long productOfThreeMostFrequentNumbers() {
         Map<Integer, Long> frequencies = numbers.stream()
                 .collect(Collectors.groupingBy(x -> x, Collectors.counting()));

@@ -19,6 +19,16 @@ class ServiceTest {
         );
     }
 
+    static Stream<Arguments> maxAvailableDistanceTest() {
+        return Stream.of(
+                Arguments.of("testInput3.txt", 35),
+                Arguments.of("testInput4.txt", 32),
+                Arguments.of("testInput5.txt", 33),
+                Arguments.of("testInput6.txt", 55),
+                Arguments.of("testInput7.txt", 103)
+        );
+    }
+
     @ParameterizedTest
     @MethodSource
     void findTotalDistanceTest(String inputFileName, int expected) {
@@ -32,6 +42,21 @@ class ServiceTest {
         ReadData readData = new ReadData("input.txt");
         Service service = new Service(readData.getOutput().get(0));
         assertEquals(3457, service.findTotalDistance());
+    }
+
+    @ParameterizedTest
+    @MethodSource
+    void maxAvailableDistanceTest(String inputFileName, int expected) {
+        ReadData readData = new ReadData(inputFileName);
+        Service service = new Service(readData.getOutput().get(0));
+        assertEquals(expected, service.maxAvailableDistance());
+    }
+
+    @Test
+    void ProblemDataPart2Test() {
+        ReadData readData = new ReadData("input.txt");
+        Service service = new Service(readData.getOutput().get(0));
+        assertEquals(5581, service.maxAvailableDistance());
     }
 
 }

@@ -10,6 +10,39 @@ public class Service {
         processInput(input);
     }
 
+    public int countAllSquares() {
+        int output = 0;
+        for (int i = 0; i < treeLines.size() - 1; i++) {
+            for (int j = 0; j < treeLines.get(i).size(); j++) {
+                output += countAllSquaresFrom(j, i);
+            }
+        }
+        return output;
+    }
+
+    private int countAllSquaresFrom(int xIndex, int y) {
+        int output = 0;
+        int x = treeLines.get(y).get(xIndex);
+        if (x < treeLines.size() - 1) {
+            int xLimit = treeLines.size() - y;
+            int yLimit = Math.min(x, treeLines.size() - 1 - y);
+            for (int i = 0; i <= yLimit; i++) {
+                int deltaY = i;
+                for (int j = 0; j < treeLines.get(y + deltaY).size(); j++) {
+                    int deltaX = treeLines.get(y + deltaY).get(j) - x;
+                    if (y + deltaX + deltaY < treeLines.size() && 0 < deltaX && deltaX <= xLimit) {
+                        output += checkIsItARotatedSquare(x, y, deltaX, deltaY);
+                    }
+                }
+            }
+        }
+        return output;
+    }
+
+    private int checkIsItARotatedSquare(int x, int y, int deltaX, int deltaY) {
+        return (treeLines.get(y + deltaX).contains(x - deltaY) && treeLines.get(y + deltaX + deltaY).contains(x + deltaX - deltaY)) ? 1 : 0;
+    }
+
     public int countSquares() {
         int output = 0;
         for (int i = 0; i < treeLines.size() - 1; i++) {

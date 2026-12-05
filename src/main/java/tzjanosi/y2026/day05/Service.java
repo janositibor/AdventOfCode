@@ -1,19 +1,44 @@
 package tzjanosi.y2026.day05;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Service {
     private List<Operation> operations = new ArrayList<>();
     private Set<Integer> results = new HashSet<>();
+    private Map<Integer, List<String>> alreadyDone = new ConcurrentHashMap<>();
 
     public Service(String input) {
         processInput(input);
-//        System.out.println(operations);
+    }
+
+    public long calculateSumOfAllResults() {
+        results.add(0);
+        findNextGenerationWithoutLimit(0);
+        return results.stream().mapToLong(Integer::longValue).sum();
+    }
+
+    private void findNextGenerationWithoutLimit(int actualValue) {
+        for (Operation operation : operations) {
+            if (alreadyDone.keySet().contains(actualValue) && alreadyDone.get(actualValue).contains(operation.getType())) {
+                return;
+            }
+            insertValuesIntoAlreadyDone(actualValue, operation.getType());
+            int nextValue = operation.execute(actualValue);
+            if (nextValue <= 9999) {
+                results.add(nextValue);
+                findNextGenerationWithoutLimit(nextValue);
+            }
+        }
+    }
+
+    private void insertValuesIntoAlreadyDone(int inputNumber, String operation) {
+        if (!alreadyDone.keySet().contains(inputNumber)) {
+            alreadyDone.put(inputNumber, new ArrayList<>());
+        }
+        alreadyDone.get(inputNumber).add(operation);
     }
 
     public int calculateSumOfResults() {
@@ -23,11 +48,9 @@ public class Service {
     }
 
     private void findNextGeneration(int actualValue, int stepsRemain) {
-//        String outputString="   ".repeat(3-stepsRemain);
         if (stepsRemain > 0) {
             for (Operation operation : operations) {
                 int nextValue = operation.execute(actualValue);
-//                System.out.println(outputString+operation+"->"+nextValue);
                 results.add(nextValue);
                 findNextGeneration(nextValue, stepsRemain - 1);
             }

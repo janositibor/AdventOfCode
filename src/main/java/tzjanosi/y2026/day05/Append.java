@@ -2,7 +2,7 @@ package tzjanosi.y2026.day05;
 
 public class Append extends Operation {
     public Append(int parameter) {
-        super(parameter, 0);
+        super("Append" + parameter, parameter, 0);
     }
 
     @Override

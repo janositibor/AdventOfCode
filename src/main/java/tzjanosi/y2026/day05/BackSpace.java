@@ -2,7 +2,7 @@ package tzjanosi.y2026.day05;
 
 public class BackSpace extends Operation {
     public BackSpace() {
-        super(0, 0);
+        super("BackSpace", 0, 0);
     }
 
     @Override

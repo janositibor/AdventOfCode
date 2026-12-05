@@ -2,7 +2,7 @@ package tzjanosi.y2026.day05;
 
 public class Replace extends Operation {
     public Replace(int parameter, int parameter2) {
-        super(parameter, parameter2);
+        super("Replace" + parameter + "_" + parameter2, parameter, parameter2);
     }
 
     @Override

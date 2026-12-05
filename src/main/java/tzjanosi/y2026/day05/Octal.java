@@ -2,7 +2,7 @@ package tzjanosi.y2026.day05;
 
 public class Octal extends Operation {
     public Octal() {
-        super(0, 0);
+        super("Octal", 0, 0);
     }
 
     @Override

@@ -9,6 +9,19 @@ public class Service {
         this.barcodes = input;
     }
 
+    public int minNumberOfInstructionsForGiantBarcode() {
+        String giantBarcode = mergeBarcodes();
+        return minNumberOfInstructionsForABarcode(giantBarcode);
+    }
+
+    private String mergeBarcodes() {
+        StringBuilder sb = new StringBuilder("");
+        for (int i = 0; i < barcodes.size(); i++) {
+            sb.append(barcodes.get(i));
+        }
+        return sb.toString();
+    }
+
     public int minNumberOfInstructions() {
         int output = 0;
         for (int i = 0; i < barcodes.size(); i++) {

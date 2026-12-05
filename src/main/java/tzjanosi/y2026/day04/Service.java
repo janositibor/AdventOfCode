@@ -23,11 +23,7 @@ public class Service {
     }
 
     public int minNumberOfInstructions() {
-        int output = 0;
-        for (int i = 0; i < barcodes.size(); i++) {
-            output += minNumberOfInstructionsForABarcode(barcodes.get(i));
-        }
-        return output;
+        return barcodes.stream().mapToInt(this::minNumberOfInstructionsForABarcode).sum();
     }
 
     private int minNumberOfInstructionsForABarcode(String barcode) {
